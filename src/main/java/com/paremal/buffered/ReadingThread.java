@@ -1,9 +1,8 @@
-package com.paremal;
+package com.paremal.buffered;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.IOException;
-import java.io.RandomAccessFile;
 
 public class ReadingThread implements Runnable  {
 	BufferedReader reader;

@@ -1,4 +1,4 @@
-package com.paremal;
+package com.paremal.buffered;
 
 import java.io.IOException;
 

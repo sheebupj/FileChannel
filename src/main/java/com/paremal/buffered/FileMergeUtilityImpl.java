@@ -1,5 +1,5 @@
 
-package com.paremal;
+package com.paremal.buffered;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -9,10 +9,6 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.RandomAccessFile;
 import java.nio.channels.FileChannel;
-
-
-
-import com.paremal.FileUtility;
 
 public class FileMergeUtilityImpl implements FileMergeUtility   {
 	

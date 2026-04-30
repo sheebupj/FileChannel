@@ -1,6 +1,4 @@
-package com.paremal;
-
-import com.paremal.FileUtility;
+package com.paremal.buffered;
 
 import java.io.File;
 

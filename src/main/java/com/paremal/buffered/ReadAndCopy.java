@@ -1,12 +1,8 @@
-package com.paremal;
+package com.paremal.buffered;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.IOException;
-import java.io.RandomAccessFile;
-
-import com.paremal.FileMergeUtilityImpl;
-
 
 
 public class ReadAndCopy {
@@ -14,7 +10,7 @@ public class ReadAndCopy {
 
 	public static void main(String[] args) {
 		long t = System.nanoTime();
-		final int noOfThread =10;
+		final int noOfThread =5;
 		ReadersAndWriters readersAndWritters = new ReadersAndWrittersImpl(noOfThread, "input1.txt", ".");
 		try {
 			readersAndWritters.getFilePartPositionsAndCreateReaderAndWriter();

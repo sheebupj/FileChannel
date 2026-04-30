@@ -1,5 +1,5 @@
 
-package com.paremal;
+package com.paremal.buffered;
 
 import java.io.IOException;
 import java.nio.ByteBuffer;

@@ -1,5 +1,5 @@
 
-package com.paremal;
+package com.paremal.buffered;
 import java.io.BufferedInputStream;
 import java.io.File;
 import java.io.FileInputStream;
