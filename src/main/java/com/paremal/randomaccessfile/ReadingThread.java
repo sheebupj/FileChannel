@@ -7,12 +7,12 @@ import java.io.RandomAccessFile;
 
 public class ReadingThread implements Runnable  {
 	RandomAccessFile reader;
-	RandomAccessFile writer;
-	String str;
+	StringBuilder str = new StringBuilder();
+	String[] data;
 	long start;
 	long end;
 	String name;
-	String data;
+	int index;
 
 	long length= end-start;
 	
@@ -20,16 +20,16 @@ public class ReadingThread implements Runnable  {
 	@Override
 	public void run() {
 		// TODO Auto-generated method stub
+
 		System.out.println(this.name + "starting :"+ start+"-end:"+end);
 
 
 		try {
 			while(start< end) {
 
-				str = reader.readLine();
-				writer.writeBytes(str);
+				str.append( reader.readLine());
 				start=start+str.length() +2;
-				writer.writeBytes("\n");
+				str.append("\n");
 
 				
 				
@@ -38,9 +38,10 @@ public class ReadingThread implements Runnable  {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
+		data[index]=str.toString();
 		System.out.println(this.name + "completed");
 		try {
-			writer.close();
+			//writer.close();
 			reader.close();;
 		} catch (IOException e) {
 			// TODO Auto-generated catch block
@@ -52,14 +53,15 @@ public class ReadingThread implements Runnable  {
 	}
 
 
-	public ReadingThread(RandomAccessFile reader, RandomAccessFile writer, long start, long end, String str,String data) {
+	public ReadingThread(RandomAccessFile reader, String[] data, long start, long end, String str, int index) {
 		super();
 		this.reader = reader;
-		this.writer = writer;
+		//this.writer = writer;
 		this.start = start;
 		this.end = end;
 		this.name= str;
 		this.data = data;
+		this.index = index;
 	}
 	
 

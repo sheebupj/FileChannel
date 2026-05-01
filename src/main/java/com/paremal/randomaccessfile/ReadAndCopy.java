@@ -8,7 +8,7 @@ public class ReadAndCopy {
 
 	public static void main(String[] args) {
 		long t = System.nanoTime();
-		final int noOfThread =10;
+		final int noOfThread =1;
 		ReadersAndWriters readersAndWritters = new ReadersAndWrittersImpl(noOfThread, "inputMillion.txt", ".");
 		try {
 			readersAndWritters.getFilePartPositionsAndCreateReaderAndWriter();
@@ -23,7 +23,7 @@ public class ReadAndCopy {
 		String [] strData= readersAndWritters.getData();
 		
 		for(int i=0;i<noOfThread;i++){
-			threads[i] = new Thread(new ReadingThread(readers[i], writers[i],ls[i][0],ls[i][1],Integer.toString(i)+ "thread",strData[i]));
+			threads[i] = new Thread(new ReadingThread(readers[i], strData,ls[i][0],ls[i][1],Integer.toString(i)+ "thread",i));
 			threads[i].start();
 		}
 		
@@ -38,7 +38,7 @@ public class ReadAndCopy {
 		}
 		System.out.println("file copying completed and file merging started");
 		//file merge utility refactored to instance class
-		new FileMergeUtilityImpl().mergeFiles1(readersAndWritters.getFiles(), new File("result.txt"));
+		new FileMergeUtilityImpl().mergeFiles1(readersAndWritters.getData(), new File("result.txt"));
 		readersAndWritters.closeStreams();
 		System.out.println("reading and writing  " +(System.nanoTime()-t));
 	}

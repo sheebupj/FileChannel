@@ -6,6 +6,6 @@ public interface FileMergeUtility {
 
 	void mergeFiles(File[] files, File mergedFile);
 
-	void mergeFiles1(File[] files, File mergedFile);
+	void mergeFiles1(String[] files, File mergedFile);
 
 }
