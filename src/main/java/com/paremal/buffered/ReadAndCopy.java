@@ -37,11 +37,11 @@ public class ReadAndCopy {
 			}
 			
 		}
-		System.out.println("filcopying completed and filemerging started");
+		System.out.println("file copying completed and file merging started");
 		//file merge utility refactored to instance class
 		new FileMergeUtilityImpl().mergeFiles1(readersAndWritters.getFiles(), new File("result.txt"));
 		readersAndWritters.closeStreams();
-		System.out.println("reading and writting" +(System.nanoTime()-t));
+		System.out.println("reading and writing" +(System.nanoTime()-t));
 	}
 	
 
