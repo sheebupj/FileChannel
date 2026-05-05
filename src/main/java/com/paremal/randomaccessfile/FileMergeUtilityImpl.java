@@ -67,7 +67,7 @@ public class FileMergeUtilityImpl implements FileMergeUtility {
         FileChannel writeChannel = null;
         try {
             System.out.println("merging: " + mergedFile.getName());
-            out = new RandomAccessFile(mergedFile, "rw");
+            out = new RandomAccessFile(mergedFile, "rws");
             writeChannel = out.getChannel();
             //	 out = new BufferedWriter(writer);
         } catch (IOException e1) {

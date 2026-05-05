@@ -5,11 +5,13 @@ import java.io.File;
 public class FileMultplier {
 	File file;
 	int no;
+	String filename;
 
-	public FileMultplier(File file, int no) {
+	public FileMultplier(File file, int no,String filename) {
 		super();
 		this.file = file;
 		this.no = no;
+		this.filename = filename;
 	}
 
 	void multiply() {
@@ -18,11 +20,11 @@ public class FileMultplier {
 			files[i] = file;
 
 		}
-		FileUtility.mergeFiles(files, new File("inputMillion.txt"));
+		FileUtility.mergeFiles(files, new File(filename));
 	}
 	public static void main(String[] args) {
 		long t= System.nanoTime();
-		FileMultplier fileMultplier= new FileMultplier(new File("input10000.txt"), 100);
+		FileMultplier fileMultplier= new FileMultplier(new File("inputMillion.txt"), 1000,"inputBillion.txt");
 		fileMultplier.multiply();
 		System.out.println(System.nanoTime()-t);
 	}

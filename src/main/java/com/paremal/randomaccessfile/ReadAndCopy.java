@@ -8,8 +8,8 @@ public class ReadAndCopy {
 
 	public static void main(String[] args) {
 		long t = System.nanoTime();
-		final int noOfThread =1;
-		ReadersAndWriters readersAndWritters = new ReadersAndWrittersImpl(noOfThread, "inputMillion.txt", ".");
+		final int noOfThread =10;
+		ReadersAndWriters readersAndWritters = new ReadersAndWrittersImpl(noOfThread, "input1.txt", ".");
 		try {
 			readersAndWritters.getFilePartPositionsAndCreateReaderAndWriter();
 		} catch (IOException e) {

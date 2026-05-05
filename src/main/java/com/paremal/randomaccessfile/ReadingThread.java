@@ -8,11 +8,13 @@ import java.io.RandomAccessFile;
 public class ReadingThread implements Runnable  {
 	RandomAccessFile reader;
 	StringBuilder str = new StringBuilder();
+	String tmpStr = "";
 	String[] data;
 	long start;
 	long end;
 	String name;
 	int index;
+	int lineCount=1;
 
 	long length= end-start;
 	
@@ -25,11 +27,13 @@ public class ReadingThread implements Runnable  {
 
 
 		try {
-			while(start< end) {
+			while((tmpStr = reader.readLine())!=null) {
 
-				str.append( reader.readLine());
-				start=start+str.length() +2;
+				str.append( tmpStr);
+				lineCount++;
+				start=start+str.length()+2 ;
 				str.append("\n");
+				if(start>=end) 	break;
 
 				
 				
